@@ -1,0 +1,15 @@
+name: Weekly Allowance
+on:
+  schedule:
+    - cron: '0 8 * * 0'  # Sundays at 12am Pacific (8am UTC)
+
+jobs:
+  deposit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert allowances
+        run: |
+          curl -s -X POST \
+            'https://wtvyqppmtswdejxenqsb.supabase.co/rest/v1/rpc/add_weekly_allowances' \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Content-Type: application/json"
